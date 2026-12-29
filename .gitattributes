@@ -1,0 +1,7 @@
+* text=auto
+*.glb binary
+*.fbx binary
+*.blend binary
+*.jpg binary
+*.ttf binary
+*.woff2 binary

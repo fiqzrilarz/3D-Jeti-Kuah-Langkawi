@@ -1,0 +1,273 @@
+{
+ "lod": 1,
+ "arch": 44968,
+ "props": 66322,
+ "parts": {
+  "SM_KJ_Terminal": {
+   "tris": 7456,
+   "mats": 17,
+   "group": "Terminal",
+   "size": [
+    113.5,
+    171.8,
+    25.9
+   ],
+   "hulls": 50
+  },
+  "SM_KJ_Pier_Utara": {
+   "tris": 5090,
+   "mats": 17,
+   "group": "Pier",
+   "size": [
+    97.9,
+    38.5,
+    13.7
+   ],
+   "hulls": 90
+  },
+  "SM_KJ_Pier_Tengah": {
+   "tris": 5044,
+   "mats": 18,
+   "group": "Pier",
+   "size": [
+    141.2,
+    24.6,
+    13.8
+   ],
+   "hulls": 90
+  },
+  "SM_KJ_Pier_Selatan": {
+   "tris": 5906,
+   "mats": 18,
+   "group": "Pier",
+   "size": [
+    157.2,
+    23.8,
+    13.8
+   ],
+   "hulls": 123
+  },
+  "SM_KJ_JettyPoint": {
+   "tris": 8234,
+   "mats": 20,
+   "group": "Jetty Point",
+   "size": [
+    83.7,
+    108.5,
+    12.7
+   ],
+   "hulls": 35
+  },
+  "SM_KJ_KaunterTiket": {
+   "tris": 5658,
+   "mats": 12,
+   "group": "Jetty Point",
+   "size": [
+    46.4,
+    84.6,
+    11.8
+   ],
+   "hulls": 20
+  },
+  "SM_KJ_LaluanParkir": {
+   "tris": 590,
+   "mats": 3,
+   "group": "Jetty Point",
+   "size": [
+    62.0,
+    9.2,
+    6.4
+   ],
+   "hulls": 10
+  },
+  "SM_KJ_Tapak": {
+   "tris": 494,
+   "mats": 6,
+   "group": "Tapak",
+   "size": [
+    322.0,
+    325.0,
+    6.8
+   ],
+   "hulls": 1
+  },
+  "SM_KJ_TembokLaut": {
+   "tris": 340,
+   "mats": 2,
+   "group": "Tapak",
+   "size": [
+    319.4,
+    38.1,
+    4.4
+   ],
+   "hulls": 0
+  },
+  "SM_KJ_Bukit": {
+   "tris": 500,
+   "mats": 1,
+   "group": "Tapak",
+   "size": [
+    296.0,
+    112.0,
+    28.4
+   ],
+   "hulls": 0
+  },
+  "SM_KJ_JambatanTaman": {
+   "tris": 292,
+   "mats": 2,
+   "group": "Tapak",
+   "size": [
+    7.9,
+    20.2,
+    5.5
+   ],
+   "hulls": 8
+  },
+  "SM_KJ_PapanAlu": {
+   "tris": 5364,
+   "mats": 5,
+   "group": "Tapak",
+   "size": [
+    1.4,
+    18.0,
+    18.0
+   ],
+   "hulls": 1
+  },
+  "SM_KJ_Pokok_Palma": {
+   "tris": 168,
+   "mats": 2,
+   "group": "Prop",
+   "size": [
+    6.1,
+    5.9,
+    7.5
+   ],
+   "hulls": 1
+  },
+  "SM_KJ_Pokok_A": {
+   "tris": 88,
+   "mats": 2,
+   "group": "Prop",
+   "size": [
+    5.5,
+    5.2,
+    7.3
+   ],
+   "hulls": 1
+  },
+  "SM_KJ_Pokok_B": {
+   "tris": 88,
+   "mats": 2,
+   "group": "Prop",
+   "size": [
+    4.6,
+    4.3,
+    5.6
+   ],
+   "hulls": 1
+  },
+  "SM_KJ_TiangLampu": {
+   "tris": 84,
+   "mats": 3,
+   "group": "Prop",
+   "size": [
+    3.9,
+    0.4,
+    8.3
+   ],
+   "hulls": 1
+  },
+  "SM_KJ_Kereta_A": {
+   "tris": 162,
+   "mats": 5,
+   "group": "Prop",
+   "size": [
+    4.2,
+    1.7,
+    1.5
+   ],
+   "hulls": 1
+  },
+  "SM_KJ_Kereta_B": {
+   "tris": 162,
+   "mats": 5,
+   "group": "Prop",
+   "size": [
+    4.2,
+    1.7,
+    1.5
+   ],
+   "hulls": 1
+  },
+  "SM_KJ_Kereta_C": {
+   "tris": 162,
+   "mats": 5,
+   "group": "Prop",
+   "size": [
+    4.2,
+    1.7,
+    1.5
+   ],
+   "hulls": 1
+  },
+  "SM_KJ_Kereta_D": {
+   "tris": 162,
+   "mats": 5,
+   "group": "Prop",
+   "size": [
+    4.2,
+    1.7,
+    1.5
+   ],
+   "hulls": 1
+  },
+  "SM_KJ_Pasu": {
+   "tris": 46,
+   "mats": 3,
+   "group": "Prop",
+   "size": [
+    2.2,
+    2.4,
+    1.9
+   ],
+   "hulls": 1
+  },
+  "SM_KJ_Feri_A": {
+   "tris": 430,
+   "mats": 5,
+   "group": "Prop",
+   "size": [
+    34.6,
+    7.8,
+    11.2
+   ],
+   "hulls": 2
+  },
+  "SM_KJ_Feri_B": {
+   "tris": 430,
+   "mats": 5,
+   "group": "Prop",
+   "size": [
+    34.6,
+    7.8,
+    11.2
+   ],
+   "hulls": 2
+  }
+ },
+ "inst": {
+  "SM_KJ_Feri_A": 2,
+  "SM_KJ_Feri_B": 2,
+  "SM_KJ_Kereta_C": 28,
+  "SM_KJ_Kereta_A": 60,
+  "SM_KJ_Kereta_D": 26,
+  "SM_KJ_Kereta_B": 19,
+  "SM_KJ_Pokok_Palma": 40,
+  "SM_KJ_Pokok_B": 149,
+  "SM_KJ_TiangLampu": 29,
+  "SM_KJ_Pokok_A": 231,
+  "SM_KJ_Pasu": 10
+ }
+}

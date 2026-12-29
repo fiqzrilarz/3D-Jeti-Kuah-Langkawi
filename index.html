@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8"><title>3D Jeti Kuah Langkawi</title>
+<meta name="description" content="Model 3D interaktif Jeti Kuah, Langkawi: terminal feri, tiga pier, Jetty Point dan tapak sekeliling. Pusing, zum, berjalan di atas jeti, tukar siang ke malam, tapis komponen, lihat wireframe dan LOD, dan muat turun GLB untuk game. Juga dikenali sebagai Kuah Jetty 3D viewer, game asset viewer.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:Cabin;src:url(vendor/fonts/cabin-latin-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b2523);--ink:light-dark(#10302d,#e9f4f1);--mut:light-dark(#4b6764,#a3c1bc);--line:light-dark(#d3e0dd,#21433f);--sea:light-dark(#0f6d62,#5fc9b8);--on:light-dark(#fff,#06201d);--soft:light-dark(#eaf3f1,#12332f);--red:light-dark(#a8402f,#f0907c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Cabin,"Gill Sans",sans-serif;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr) 372px;overflow:hidden}
+#stage{position:relative;overflow:hidden;background:#8fbcd6;touch-action:none}canvas{display:block;width:100%;height:100%;outline-offset:-3px}
+aside{display:flex;flex-direction:column;border-left:1px solid var(--line);background:var(--bg)}
+header{padding:18px 20px 12px}h1{margin:0;font-size:32px;line-height:1.05;font-weight:700}header p{margin:6px 0 0;color:var(--mut)}
+nav{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+button{font:600 15px/1.2 Cabin,"Gill Sans",sans-serif;color:var(--ink);background:var(--soft);border:0;border-radius:6px;min-height:44px;padding:8px 10px;cursor:pointer}
+.dl{font-weight:600;color:var(--ink);background:var(--soft);border-radius:6px;min-height:44px;padding:8px 10px;display:grid;place-items:center;text-align:center;text-decoration:none;box-sizing:border-box}
+@media(hover:hover){.dl:hover,button:hover{background:var(--line)}}button[aria-pressed=true]{background:var(--sea);color:var(--on)}:focus-visible{outline:3px solid var(--red);outline-offset:2px}button:disabled{opacity:.5;cursor:default}
+nav button{border-radius:0;background:none;color:var(--mut);padding:8px 2px}nav button[aria-selected=true]{color:var(--ink);box-shadow:inset 0 -3px var(--sea)}
+.p{flex:1;overflow-y:auto;padding:16px 20px 28px}.p[hidden]{display:none}h2{font-size:17px;margin:22px 0 8px}h2:first-child{margin-top:0}
+.g{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.w{width:100%}
+.r{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;border-bottom:1px solid var(--line)}.r label{display:grid;place-items:center;height:48px;cursor:pointer}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--sea)}.r button{background:none;text-align:left;padding:8px 4px;border-radius:0}.r small{color:var(--mut);font-size:14px;font-variant-numeric:tabular-nums}
+.p p,.p li{margin:0 0 10px}.p ul{margin:0;padding-left:20px}dl{margin:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px}dt,dd{margin:0;padding:7px 0;border-bottom:1px solid var(--line)}dd{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+a{color:var(--sea)}.m{color:var(--mut);font-size:15px}
+#load{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;background:#0f4b46;color:#fff;text-align:center;padding:24px}#load b{font-size:28px;line-height:1.1}#bar{width:min(300px,70vw);height:8px;background:#ffffff30;border-radius:4px;overflow:hidden}#bar i{display:block;height:100%;width:0;background:#fff}
+#hud{position:absolute;left:14px;bottom:14px;right:14px;display:flex;justify-content:space-between;align-items:end;pointer-events:none;gap:12px}#hud span{background:#06201dcc;color:#fff;border-radius:6px;padding:7px 11px;font-size:14px;font-variant-numeric:tabular-nums}
+#pad{display:none;grid-template-columns:repeat(3,52px);gap:5px;pointer-events:auto}#pad button{background:#06201dcc;color:#fff;height:52px;padding:0;font-size:20px;touch-action:none;user-select:none;-webkit-user-select:none}.walk #pad{display:grid}
+@media(max-width:820px){body{grid-template:52% minmax(0,1fr)/minmax(0,1fr)}aside{border-left:0;border-top:1px solid var(--line)}header{padding:10px 16px 4px}h1{font-size:24px}header p{display:none}.p{padding:14px 16px 24px}}
+@media(max-width:820px) and (max-height:560px){body{grid-template:minmax(0,1fr)/minmax(0,1fr) 300px}aside{border-top:0;border-left:1px solid var(--line)}}
+</style></head><body>
+<main id="stage" aria-label="Paparan 3D Jeti Kuah"><div id="load" role="status"><b>Jeti Kuah, Langkawi</b><div id="bar"><i></i></div><span id="lt">Memuatkan model…</span></div>
+<div id="hud"><span id="info">Seret untuk pusing, tatal untuk zum</span><div id="pad"><i></i><button id="kw" aria-label="Ke depan">↑</button><i></i><button id="ka" aria-label="Ke kiri">←</button><button id="ks" aria-label="Ke belakang">↓</button><button id="kd" aria-label="Ke kanan">→</button></div></div></main>
+<aside><header><h1>3D Jeti Kuah Langkawi</h1><p>Terminal Feri Penumpang Kuah, tiga pier dan Jetty Point pada skala 1:1</p></header>
+<nav role="tablist"><button role="tab" id="t0" aria-controls="p0">Paparan</button><button role="tab" id="t1" aria-controls="p1">Komponen</button><button role="tab" id="t2" aria-controls="p2">Kajian</button><button role="tab" id="t3" aria-controls="p3">Fail</button></nav>
+<section class="p" id="p0" role="tabpanel"><h2>Sudut kamera</h2><div class="g g3" id="views"></div>
+<h2>Jalan kaki</h2><div class="g g3" id="walks"></div><p class="m" style="margin-top:8px">WASD atau anak panah untuk jalan, Shift untuk lari, seret untuk pandang. Esc untuk keluar.</p>
+<h2>Waktu</h2><div class="g g3" id="times"></div><h2>Aras perincian</h2><div class="g g3" id="lods"></div>
+<h2>Paparan teknikal</h2><div class="g"><button id="wire" aria-pressed="false">Wireframe</button><button id="colv" aria-pressed="false">Collision</button><button id="spin" aria-pressed="false">Pusing auto</button><button id="hq" aria-pressed="true">Pantulan air</button></div></section>
+<section class="p" id="p1" role="tabpanel" hidden><p class="m">Tekan nama untuk fokus kamera. Buang tanda untuk sembunyikan.</p><div id="parts"></div></section>
+<section class="p" id="p2" role="tabpanel" hidden>
+<h2>Ciri reka bentuk utama</h2><ul><li><b>Prow segi tiga.</b> Gable melintang menganjur kira-kira 9.5 m ke laut di tengah fasad. Soffitnya condong turun semula ke dinding, disokong lima tiang condong.</li><li><b>Fasad dua tingkat.</b> Kaca hijau gelap berselang jalur panel aluminium, dengan tiang bulat bersalut pada jarak tetap.</li><li><b>Tetulang V.</b> Pasangan tiang putih menyokong eave berhidung bulat di sepanjang tepi laut.</li><li><b>Tiga pier berbeza.</b> Pier utara bersudut dengan dua pavilion bertingkat. Pier tengah dan selatan lurus, berakhir dengan ponton terapung.</li><li><b>Jetty Point.</b> Kaunter tiket berbentuk kanta, kanopi tensil beralun dan laluan bertutup ke tempat letak kereta.</li></ul>
+<h2>Ukuran yang diguna</h2><dl><dt>Fasad laut terminal</dt><dd>± 165 m</dd><dt>Jarak antara tiang</dt><dd>6.06 m</dd><dt>Eave atas dek</dt><dd>9.6 m</dd><dt>Puncak prow atas dek</dt><dd>± 19.3 m</dd><dt>Dek atas paras laut</dt><dd>± 2.5 m</dd><dt>Unjuran pier tengah</dt><dd>± 141 m</dd><dt>Unjuran pier selatan</dt><dd>± 157 m</dd><dt>Paksi tapak dari utara</dt><dd>14.35°</dd></dl>
+<h2>Sejauh mana tepat</h2><p><b>Diukur.</b> Pelan, garis bumbung, pier, ponton dan kanopi diambil dari footprint OpenStreetMap dan imej satelit yang diluruskan. Anggaran ralat 1 hingga 2 m.</p><p><b>Dikira dari foto.</b> Tinggi fasad, jarak tiang dan kedudukan huruf dikira dengan menyelesaikan kedudukan kamera pada dua foto (2017 dan 2025).</p><p><b>Tafsiran.</b> Dinding terminal sebelah darat, sisi selatan Jetty Point, plant bumbung dan nama kedai. Aku tak jumpa foto jelas untuk bahagian ni.</p><p><b>Tidak dimodel.</b> Bahagian dalam terminal dan kedai. Feri dan kereta ialah prop generik.</p>
+<h2>Sumber</h2><ul><li><a href="https://www.openstreetmap.org/way/1337837458">OpenStreetMap: Kuah Ferry Terminal</a> © penyumbang OpenStreetMap, ODbL</li><li>Esri World Imagery (rujukan ukuran sahaja)</li><li><a href="https://www.penang-traveltips.com/malaysia/kedah/langkawi/kuah/kuah-jetty.htm">Penang Travel Tips: Kuah Jetty, 2017</a></li><li><a href="https://commons.wikimedia.org/wiki/Category:Kuah">Wikimedia Commons: Kuah</a></li></ul><p class="m">Tiada foto rujukan digunakan sebagai texture. Semua texture dijana secara prosedur.</p></section>
+<section class="p" id="p3" role="tabpanel" hidden><h2>Muat turun GLB</h2><p class="m" id="dn">Setiap fail .glb mengandungi mesh dan texture PBR.</p><div class="g" id="dls" style="grid-template-columns:minmax(0,1fr)"></div>
+<h2>Kiraan segi tiga</h2><dl id="tri"></dl>
+<h2>Import ke engine</h2><p><b>Unreal.</b> Guna fail FBX dalam folder models/fbx. Mesh bernama UCX_ jadi collision secara automatik. Fail _LOD1 dan _LOD2 dimasukkan dalam LOD Import pada Static Mesh Editor.</p><p><b>Unity.</b> Seret FBX ke Assets, atau pasang glTFast untuk GLB.</p><p><b>Godot.</b> Letak GLB terus dalam folder projek.</p><p class="m">1 unit = 1 meter. Paras laut pada ketinggian 0.</p></section></aside>
+<script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
+<script type="module" src="app.js"></script></body></html>
